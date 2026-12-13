@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build:fetch-metrics": "node scripts/fetch-metrics.cjs",
-    "build": "npm run build:fetch-metrics && next build",
+    "build:fetch-observations": "node scripts/fetch-observations.cjs",
+    "build": "npm run build:fetch-metrics && npm run build:fetch-observations && next build",
     "start": "next start",
     "lint": "eslint"
   },
