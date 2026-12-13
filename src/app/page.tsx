@@ -13,10 +13,14 @@ import {
   Camera,
   Database,
   Receipt,
-  Info
+  Info,
+  FlaskConical,
+  ScrollText
 } from "lucide-react";
 import metrics from "../data/metrics.json";
+import { publicObservations } from "../data/publicObservations";
 import { getAssetPath } from "../utils/assetPath";
+import ActivityChart from "./ActivityChart";
 
 export default function LandingPage() {
   return (
@@ -41,6 +45,7 @@ export default function LandingPage() {
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-400">
             <a href="#mission" className="hover:text-emerald-400 transition-colors">Mission</a>
+            <Link href="/observations" className="hover:text-emerald-400 transition-colors">Observations</Link>
           </div>
         </div>
       </nav>
@@ -58,7 +63,7 @@ export default function LandingPage() {
           </h1>
           
           <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-3xl mx-auto leading-relaxed">
-            We help organic farmers in Capiz use simple, image-based digital tools to capture their daily operations and leverage AI to learn faster, make better decisions, and continuously improve their farms.
+            We help organic farmers in Capiz use image-based digital tools to capture their daily operations and leverage AI to learn faster, collaborate with neighbors, and continuously improve their farms.
           </p>
         </div>
       </section>
@@ -78,7 +83,7 @@ export default function LandingPage() {
                 Operational Intelligence at Scale
               </h2>
               <p className="text-neutral-400 text-sm leading-relaxed">
-                Live operational totals aggregated across organic farms in Capiz, Philippines. This secure, continuously growing dataset demonstrates the density of real-world agricultural activity and enables increasingly powerful AI-assisted farming.
+                Live operational totals aggregated across organic farms in Capiz, Philippines. This continuously growing dataset demonstrates the density of real-world agricultural activity and enables increasingly powerful AI-assisted farming.
               </p>
               <div className="mt-6 flex items-center gap-2 text-xs font-mono text-neutral-500">
                 <Calendar className="w-3.5 h-3.5 text-neutral-600" />
@@ -101,7 +106,7 @@ export default function LandingPage() {
                   value: metrics.observations.toLocaleString(),
                   growth: metrics.growth.observations,
                   label: "Observations Logged",
-                  desc: "Secure crop status logs",
+                  desc: "Crop status logs",
                   href: "/what-is-an-observation"
                 },
                 {
@@ -129,13 +134,30 @@ export default function LandingPage() {
                   href: "/why-expenses-matter"
                 },
                 {
+                  icon: <FlaskConical className="w-5 h-5 text-teal-400" />,
+                  value: metrics.experiences.toLocaleString(),
+                  growth: metrics.growth.experiences,
+                  label: "Experiences",
+                  desc: "Experiments and lessons learned",
+                  href: "/what-is-an-experience"
+                },
+                {
+                  icon: <ScrollText className="w-5 h-5 text-emerald-400" />,
+                  value: metrics.policies.toLocaleString(),
+                  growth: metrics.growth.policies,
+                  label: "Policies",
+                  desc: "Suggested actions for a particular state",
+                  tooltip: "A policy is a suggested action for a particular state, like checking out a tool. Relevant policies are available to the person deciding on an action.",
+                  href: "/what-is-a-policy"
+                },
+                {
                   icon: <Brain className="w-5 h-5 text-teal-400" />,
-                  value: metrics.ai.toLocaleString(),
-                  growth: metrics.growth.ai,
-                  label: "AI Collaborations",
-                  desc: "Interactive chats using farm context",
-                  tooltip: "Powered by Anthropic Claude 3.5 Sonnet on AWS Bedrock",
-                  href: "/ai-collaborations"
+                  value: metrics.mcp.toLocaleString(),
+                  growth: metrics.growth.mcp,
+                  label: "MCP Interactions",
+                  desc: "AI requests using farm context",
+                  tooltip: "Requests to the farm's MCP server from AI assistants, last 30 days",
+                  href: "/azolla-pond"
                 }
               ].map((m, i) => {
                 const cardContent = (
@@ -189,11 +211,36 @@ export default function LandingPage() {
             </div>
           </div>
 
-
+          <ActivityChart data={metrics.activity ?? []} lastUpdated={metrics.lastUpdated} />
         </div>
       </section>
 
-
+      {/* Latest shared observations */}
+      {publicObservations.length > 0 && (
+        <section id="observations" className="pb-20 px-6 max-w-4xl mx-auto">
+          <div className="flex items-baseline justify-between mb-6">
+            <h2 className="text-2xl font-bold tracking-tight">Latest from the field</h2>
+            <Link href="/observations" className="text-sm text-emerald-400 hover:underline">All observations</Link>
+          </div>
+          <div className="space-y-4">
+            {publicObservations.slice(0, 3).map(o => (
+              <Link key={o.id} href="/observations" className="glass-card flex gap-4 p-5 rounded-2xl border border-white/5 bg-neutral-900/20 hover:border-emerald-500/30 transition-all">
+                {o.photos[0] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={o.photos[0].url} alt={o.photos[0].description || "Observation photo"} loading="lazy"
+                    className="w-20 h-20 shrink-0 object-cover rounded-lg border border-white/10" />
+                )}
+                <div className="min-w-0">
+                  <div className="text-xs text-neutral-500 mb-1">
+                    {new Date(o.captured_at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Manila" })}
+                  </div>
+                  <p className="text-sm text-neutral-300 line-clamp-3">{o.text}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-white/5 py-12 px-6 bg-neutral-950">

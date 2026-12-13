@@ -27,7 +27,8 @@ import {
   ArrowRight,
   Database,
   Layout,
-  RefreshCw
+  RefreshCw,
+  Info
 } from "lucide-react";
 import { getAssetPath } from "../../utils/assetPath";
 
@@ -147,6 +148,13 @@ export default function WhatIsAnAction() {
         <p className="text-sm text-neutral-500 max-w-3xl leading-relaxed">
           Rather than implementing ad-hoc changes, every intervention is framed as part of an **Action Plan**. This plan outlines the current environment conditions, defines the target state, and specifies a **Policy** (the strategic plan) to guide how actions are executed over time.
         </p>
+
+        <div className="mt-6 flex items-start gap-3 bg-teal-500/5 border border-teal-500/20 rounded-xl p-4">
+          <Info className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+          <p className="text-xs text-neutral-300 leading-relaxed">
+            <strong className="text-teal-400">Note:</strong> Maxwell, the assistant shown in the examples on this page, has been replaced by working directly with Claude through the farm&apos;s MCP server, which has proved far better.
+          </p>
+        </div>
 
         <div className="border-t border-white/10 my-8" />
       </section>

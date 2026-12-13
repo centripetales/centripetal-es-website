@@ -1,17 +1,119 @@
 {
-  "assets": 1148,
-  "observations": 6252,
-  "actions": 564,
-  "images": 4460,
-  "transactions": 3398,
-  "ai": 109,
+  "assets": 1230,
+  "observations": 9730,
+  "actions": 4489,
+  "images": 7639,
+  "transactions": 3725,
+  "experiences": 28,
+  "policies": 8,
+  "mcp": 6375,
   "growth": {
-    "assets": 0,
-    "observations": 97,
-    "actions": 2,
-    "images": 83,
-    "transactions": 3,
-    "ai": 13
+    "assets": 1,
+    "observations": 103,
+    "actions": 26,
+    "images": 102,
+    "transactions": 18,
+    "experiences": 3,
+    "policies": 5,
+    "mcp": 1624
   },
-  "lastUpdated": "2026-06-14T07:04:01.241Z"
+  "activity": [
+    {
+      "month": "2026-01",
+      "actions": 98,
+      "tied": 62,
+      "field": 4,
+      "receipts": 0,
+      "photos": 0
+    },
+    {
+      "month": "2026-02",
+      "actions": 94,
+      "tied": 117,
+      "field": 88,
+      "receipts": 0,
+      "photos": 279
+    },
+    {
+      "month": "2026-03",
+      "actions": 73,
+      "tied": 88,
+      "field": 69,
+      "receipts": 0,
+      "photos": 371
+    },
+    {
+      "month": "2026-04",
+      "actions": 49,
+      "tied": 127,
+      "field": 131,
+      "receipts": 38,
+      "photos": 322
+    },
+    {
+      "month": "2026-05",
+      "actions": 69,
+      "tied": 70,
+      "field": 95,
+      "receipts": 69,
+      "photos": 278
+    },
+    {
+      "month": "2026-06",
+      "actions": 47,
+      "tied": 73,
+      "field": 63,
+      "receipts": 49,
+      "photos": 290
+    },
+    {
+      "month": "2026-07",
+      "actions": 68,
+      "tied": 119,
+      "field": 178,
+      "receipts": 53,
+      "photos": 590
+    },
+    {
+      "month": "2026-08",
+      "actions": 56,
+      "tied": 110,
+      "field": 215,
+      "receipts": 48,
+      "photos": 635
+    },
+    {
+      "month": "2026-09",
+      "actions": 81,
+      "tied": 68,
+      "field": 119,
+      "receipts": 71,
+      "photos": 413
+    },
+    {
+      "month": "2026-10",
+      "actions": 82,
+      "tied": 206,
+      "field": 66,
+      "receipts": 45,
+      "photos": 677
+    },
+    {
+      "month": "2026-11",
+      "actions": 56,
+      "tied": 130,
+      "field": 122,
+      "receipts": 134,
+      "photos": 492
+    },
+    {
+      "month": "2026-12",
+      "actions": 22,
+      "tied": 67,
+      "field": 53,
+      "receipts": 36,
+      "photos": 199
+    }
+  ],
+  "lastUpdated": "2026-12-13T02:36:11.790Z"
 }
