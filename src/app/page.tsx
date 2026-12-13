@@ -77,13 +77,13 @@ export default function LandingPage() {
           <div className="flex flex-col lg:flex-row gap-12 items-center justify-between relative z-10">
             <div className="max-w-md text-left">
               <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold bg-emerald-400/10 px-3 py-1.5 rounded-lg border border-emerald-400/20">
-                System Telemetry
+                What people are tracking
               </span>
               <h2 className="text-3xl font-extrabold text-white mt-4 mb-4 tracking-tight">
-                Operational Intelligence at Scale
+                What farmers choose to keep track of
               </h2>
               <p className="text-neutral-400 text-sm leading-relaxed">
-                Live operational totals aggregated across organic farms in Capiz, Philippines. This continuously growing dataset demonstrates the density of real-world agricultural activity and enables increasingly powerful AI-assisted farming.
+                Each total is something a person on an organic farm in Capiz chose to keep track of because it matters to them. AI can bring it back later to give context, or to help make sense of an experiment that turned out differently than expected.
               </p>
               <div className="mt-6 flex items-center gap-2 text-xs font-mono text-neutral-500">
                 <Calendar className="w-3.5 h-3.5 text-neutral-600" />
